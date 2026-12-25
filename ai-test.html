@@ -259,12 +259,15 @@ removeButton.addEventListener('click', async () => {
     message('🎉 AI 去背完成！可以下載透明 PNG 了。');
 
   } catch (error) {
-    console.error(error);
-    message('處理失敗：' + error.message +
-      '。請使用 MacBook Chrome 再測試，並查看錯誤訊息。');
-  } finally {
-    removeButton.disabled = false;
-  }
+  console.error('AI 去背錯誤：', error);
+
+  const detail = error?.message
+    || error?.toString?.()
+    || JSON.stringify(error)
+    || '未知錯誤';
+
+  message('處理失敗：' + detail);
+}
 });
 
 downloadButton.addEventListener('click', () => {
