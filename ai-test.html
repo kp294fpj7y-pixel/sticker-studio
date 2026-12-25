@@ -167,7 +167,7 @@ async function loadModel() {
 
   model = await AutoModel.from_pretrained(
     'onnx-community/BiRefNet_lite',
-    { device }
+    { dtype: 'fp32', device: 'wasm' }
   );
 
   message('AI 模型載入完成！');
